@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Switcher</title>
+  <style>
+    :root{
+    --bg-color:aliceblue;
+
+}
+body{
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.dark-night {
+  background-color: black;
+  color: white;
+}
+
+.dark-night button {
+  color: white;
+  background-color: black;
+  border: 2px solid white;
+  border-radius: 5px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hello, Bro!</h1>
+    <p>Welcome to the Theme Switcher demo 😎</p>
+    <button id="themeBtn">Switch Theme</button>
+  </div>
+  <script>
+ const btn = document.body.querySelector('button');
+const body = document.body;
+
+btn.addEventListener('click', () => {
+    body.classList.toggle('dark-night');
+
+    // determine the current theme
+    const Theme = body.classList.contains('dark-night') ? "dark-night" : "light";
+
+    // save it
+    localStorage.setItem("Theme", Theme);
+});
+
+let savedtheme = localStorage.getItem("Theme");
+
+// apply saved theme on load
+if (savedtheme === "dark-night") {
+  body.classList.add('dark-night');
+}
+
+  </script>
+</body>
+</html>
